@@ -1,0 +1,53 @@
+module(
+    name = "bzlmodrio-choreolib",
+    version = "2027.0.0-alpha-3",
+)
+
+bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2")
+bazel_dep(name = "platforms", version = "0.0.11")
+bazel_dep(name = "rules_cc", version = "0.2.13")
+bazel_dep(name = "rules_java", version = "8.16.1")
+bazel_dep(name = "rules_jvm_external", version = "6.8")
+bazel_dep(name = "wpilib_toolchains", version = "2027-1.bcr1")
+
+# bazel_dep(name = "rules_bzlmodrio_jdk", version = "17.0.12-7.bcr1")
+bazel_dep(name = "bzlmodrio-allwpilib", version = "2027.0.0-alpha-8")
+bazel_dep(name = "bzlmodrio-opencv", version = "2027.4.13.0-3")
+
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+maven.install(
+    artifacts = [
+        "com.google.code.gson:gson:2.11.0",
+    ],
+    repositories = [
+        "https://repo1.maven.org/maven2",
+        "https://frcmaven.wpi.edu/release",
+        "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release",
+    ],
+)
+use_repo(
+    maven,
+    "maven",
+)
+
+deps = use_extension("//:maven_cpp_deps.bzl", "deps")
+use_repo(
+    deps,
+    "bazelrio_choreo_choreolib-cpp_headers",
+    "bazelrio_choreo_choreolib-cpp_linuxarm64",
+    "bazelrio_choreo_choreolib-cpp_linuxsystemcore",
+    "bazelrio_choreo_choreolib-cpp_linuxx86-64",
+    "bazelrio_choreo_choreolib-cpp_osxuniversal",
+    "bazelrio_choreo_choreolib-cpp_windowsx86-64",
+    "bazelrio_choreo_linux-x86_64-standalone",
+    "bazelrio_choreo_macos-aarch64-standalone",
+    "bazelrio_choreo_macos-x86_64-standalone",
+    "bazelrio_choreo_windows-aarch64-standalone",
+    "bazelrio_choreo_windows-x86_64-standalone",
+)
+
+setup_bzlmodrio_choreolib_java_dependencies = use_extension("//:maven_java_deps.bzl", "setup_bzlmodrio_choreolib_java_dependencies")
+use_repo(
+    setup_bzlmodrio_choreolib_java_dependencies,
+    "choreo_choreolib_java",
+)
